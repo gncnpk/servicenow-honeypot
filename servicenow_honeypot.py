@@ -30,10 +30,10 @@ def classify(path, body, headers):
 
 LOGIN = b"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>ServiceNow</title>
-<style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;color:#172b4d}
+<style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 20% 20%,#2a3f5f 0,#101d33 45%,#08111f 100%);color:#172b4d}
 main{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
-.card{background:#fff;width:min(420px,100%);padding:40px;box-sizing:border-box;border:1px solid #dfe3e8;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
-.mark{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:8px}.mark span{color:#62d84e}
+.card{background:linear-gradient(#eef0fa 0 90px,#fff 90px);width:min(420px,100%);padding:40px;box-sizing:border-box;border:1px solid #dfe3e8;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.mark{font-size:28px;color:#101d33;font-weight:700;letter-spacing:-.5px;margin-bottom:8px}.mark span{color:#62d84e}
 .sub{color:#5e6c84;margin-bottom:28px}label{display:block;font-size:14px;font-weight:600;margin:18px 0 6px}
 input{width:100%;padding:11px 12px;box-sizing:border-box;border:1px solid #a5adba;border-radius:4px;font-size:16px}
 button{width:100%;margin-top:24px;padding:12px;border:0;border-radius:24px;background:#62d84e;color:#0b2e13;font-size:16px;font-weight:700;cursor:pointer}
