@@ -1,3 +1,5 @@
+![servicenow-honeypot banner](banner.svg)
+
 # servicenow-honeypot
 
 Low-interaction honeypot sensor for **CVE-2026-138442**, the unauthenticated
