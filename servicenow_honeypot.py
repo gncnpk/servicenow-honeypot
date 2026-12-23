@@ -28,11 +28,24 @@ def classify(path, body, headers):
     likely = "reflection-or-script" in tags and ("servicenow-path" in tags or "ai-platform" in tags)
     return tags, likely
 
-LOGIN = b"""<!doctype html><html><head><title>Login</title></head><body>
-<h1>Sign in</h1><form method="post" action="/login.do">
-<label>User name <input name="user_name"></label>
-<label>Password <input type="password" name="user_password"></label>
-<button type="submit">Log in</button></form></body></html>"""
+LOGIN = b"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Login</title>
+<style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;color:#172b4d}
+main{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+.card{background:#fff;width:min(420px,100%);padding:40px;box-sizing:border-box;border:1px solid #dfe3e8;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.mark{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:8px}.mark span{color:#62d84e}
+.sub{color:#5e6c84;margin-bottom:28px}label{display:block;font-size:14px;font-weight:600;margin:18px 0 6px}
+input{width:100%;padding:11px 12px;box-sizing:border-box;border:1px solid #a5adba;border-radius:4px;font-size:16px}
+button{width:100%;margin-top:24px;padding:12px;border:0;border-radius:24px;background:#62d84e;color:#0b2e13;font-size:16px;font-weight:700;cursor:pointer}
+.links{margin-top:20px;font-size:14px}.links a{color:#005eb8;text-decoration:none}
+footer{margin-top:28px;color:#8993a4;font-size:12px}</style></head><body><main>
+<form class="card" method="post" action="/login.do">
+<div class="mark">Service<span>Now</span></div><div class="sub">Sign in to your instance</div>
+<label for="u">User name</label><input id="u" name="user_name" autocomplete="username">
+<label for="p">Password</label><input id="p" type="password" name="user_password" autocomplete="current-password">
+<button type="submit">Log in</button>
+<div class="links"><a href="/login.do">Forgot password?</a></div>
+<footer>Zurich Patch 12</footer></form></main></body></html>"""
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "Apache"
