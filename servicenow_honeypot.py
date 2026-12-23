@@ -29,7 +29,7 @@ def classify(path, body, headers):
     return tags, likely
 
 LOGIN = b"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>ServiceNow</title>
+<link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ServiceNow</title>
 <style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 20% 20%,#2a3f5f 0,#101d33 45%,#08111f 100%);color:#172b4d}
 main{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
 .card{background:linear-gradient(#eef0fa 0 90px,#fff 90px);width:min(420px,100%);padding:40px;box-sizing:border-box;border:1px solid #dfe3e8;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
@@ -88,7 +88,10 @@ class Handler(BaseHTTPRequestHandler):
         tags, likely = classify(self.path, body, headers)
         # Synthetic surface. Nothing supplied by the client is executed,
         # reflected into code, loaded as a class, or fetched.
-        if path in ("/", "/login.do", "/navpage.do", "/sp", "/ess"):
+        if path == "/favicon.ico":
+            status = self._send(200, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#101d33"/><circle cx="32" cy="32" r="18" fill="#62d84e"/></svg>', "image/svg+xml")
+            fixture = "favicon"
+        elif path in ("/", "/login.do", "/navpage.do", "/sp", "/ess"):
             status = self._send(200, LOGIN, extra={})
             fixture = "login"
         elif path == "/stats.do":
