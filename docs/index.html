@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>servicenow-honeypot observations, CVE-2026-138442</title>
+<meta name="description" content="Low-interaction honeypot observations for CVE-2026-138442, the ServiceNow AI Platform sandbox escape. No code execution, synthetic replies only.">
+<meta property="og:title" content="servicenow-honeypot, CVE-2026-138442">
+<meta property="og:description" content="Decoy sensor built Dec 23, 2026, before public PoC or IOCs. Observations with exact UTC windows.">
+<meta property="og:image" content="https://raw.githubusercontent.com/gncnpk/servicenow-honeypot/main/banner.svg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:dark;--bg:#08111f;--card:#101d33;--text:#e6edf7;--muted:#a5b4c8;--green:#62d84e;--line:#24344d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+main{max-width:980px;margin:0 auto;padding:32px 20px 64px}img.banner{width:100%;border-radius:12px;border:1px solid var(--line)}
+h1{font-size:40px;margin:28px 0 8px}h2{margin-top:36px}.muted{color:var(--muted)}a{color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:24px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.num{font-size:38px;font-weight:700;color:var(--green)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left}
+code{background:#0d1728;padding:2px 6px;border-radius:4px}.warn{border-left:4px solid var(--green);padding:12px 16px;background:var(--card)}
+</style></head><body><main>
+<img class="banner" src="../banner.svg" alt="servicenow-honeypot banner">
+<h1>Observations</h1>
+<p class="muted">Low-interaction sensor for <strong>CVE-2026-138442</strong>, unauthenticated ServiceNow AI Platform sandbox escape, unsafe reflection, CWE-470. CISA KEV listed Dec 22, 2026, federal deadline Dec 25, 2026. Sensor live Dec 23, 2026, before any public proof of concept or published indicators known to the operator.</p>
+<div class="grid">
+<div class="card"><div class="num">0</div><div>likely probes</div><div class="muted">as of Dec 23, 2026</div></div>
+<div class="card"><div class="num">0</div><div>external sources</div><div class="muted">excluding operator tests</div></div>
+<div class="card"><div class="num">Dec 23</div><div>sensor live</div><div class="muted">2026, UTC window pending first log review</div></div>
+</div>
+<h2>Timeline</h2>
+<table><tr><th>Date</th><th>Event</th></tr>
+<tr><td>Dec 17, 2026</td><td>ServiceNow publishes CVE-2026-138442, limited exploitation detected before remediation.</td></tr>
+<tr><td>Dec 22, 2026</td><td>CISA adds CVE to Known Exploited Vulnerabilities, due Dec 25, 2026.</td></tr>
+<tr><td>Dec 23, 2026</td><td>This sensor built, published, and deployed.</td></tr>
+</table>
+<h2>Methods</h2>
+<p>Synthetic login, stats, portal, XMLHTTP, and API replies. ServiceNow-shaped headers and cookies. Every request logged as JSON with secrets redacted. Classification tags ServiceNow paths, AI Platform terms, reflection and script markers, loader terms, and marker terms.</p>
+<p class="warn"><strong>Warning:</strong> a likely flag is a heuristic match, not proof of exploitation. Exact CVE request path was not public at build time. Counts will be published with exact UTC windows, superseding prior counts.</p>
+<h2>Safety</h2>
+<p>No ServiceNow code or assets. Nothing a client sends is executed, loaded as a class, reflected into code, or fetched. No credentials, no production data, no outbound requests.</p>
+<h2>Share logs</h2>
+<p>Running your own sensor? Open a pull request on <a href="https://github.com/gncnpk/servicenow-honeypot">gncnpk/servicenow-honeypot</a> with one representative redacted entry per source, malware URLs defanged, no binaries, only logs you own or are authorized to share.</p>
+<p class="muted">Sibling project: <a href="https://gncnpk.github.io/nemesiis-honeypot/">NemesIIS honeypot observations</a>.</p>
+</main></body></html>
