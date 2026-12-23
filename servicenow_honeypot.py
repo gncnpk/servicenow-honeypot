@@ -125,7 +125,10 @@ class Handler(BaseHTTPRequestHandler):
         line = json.dumps(record, ensure_ascii=False)
         print(line, flush=True)
         if self.log_path:
-            with open(self.log_path, "a", encoding="utf-8") as f: f.write(line + "\n")
+            try:
+                with open(self.log_path, "a", encoding="utf-8") as f: f.write(line + "\n")
+            except OSError as e:
+                print(f"log write failed: {e}", file=sys.stderr, flush=True)
     do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = do_HEAD = do_OPTIONS = _handle
 
 def main():
