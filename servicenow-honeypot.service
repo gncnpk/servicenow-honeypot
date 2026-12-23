@@ -3,13 +3,13 @@ Description=ServiceNow CVE-2026-138442 honeypot
 After=network.target
 
 [Service]
-ExecStart=/usr/bin/python3 /opt/servicenow-honeypot/servicenow_honeypot.py --host 0.0.0.0 --port 8082 --log /var/log/servicenow-honeypot.log
+ExecStart=/usr/bin/python3 /opt/servicenow-honeypot/servicenow_honeypot.py --host 0.0.0.0 --port 8082 --log /var/log/servicenow-honeypot/servicenow-honeypot.log
 Restart=on-failure
 DynamicUser=yes
 NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
-ReadWritePaths=/var/log
+LogsDirectory=servicenow-honeypot
 
 [Install]
 WantedBy=multi-user.target
