@@ -4,7 +4,7 @@
 CVE-2026-138442 sensor. No ServiceNow code, no script execution,
 no reflection, no outbound requests. Synthetic replies only.
 """
-import argparse, json, re, sys
+import argparse, json, re, secrets, sys
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote_plus, urlparse
@@ -48,8 +48,10 @@ footer{margin-top:28px;color:#8993a4;font-size:12px}</style></head><body><main>
 <footer>Zurich Patch 12</footer></form></main></body></html>"""
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "Apache"
+    server_version = "ServiceNow"
     sys_version = ""
+    protocol_version = "HTTP/1.1"
+    def version_string(self): return "ServiceNow"
     log_path = None
     def log_message(self, *args): pass
     def _send(self, code, body, ctype="text/html; charset=utf-8", extra=None):
@@ -58,6 +60,21 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Is-Logged-In", "false")
+        self.send_header("X-Transaction-ID", secrets.token_hex(6))
+        self.send_header("Cache-Control", "no-cache,no-store,must-revalidate,max-age=-1")
+        self.send_header("Expires", "0")
+        self.send_header("Pragma", "no-store,no-cache")
+        self.send_header("Strict-Transport-Security", "max-age=63072000; includeSubDomains")
+        self.send_header("Server-Timing", "sem_wait;dur=0, sesh_wait;dur=0")
+        for cookie in (
+            f"JSESSIONID={secrets.token_hex(16).upper()}; Path=/; HttpOnly; SameSite=None; Secure",
+            "glide_user=; Max-Age=0; Expires=Thu, 01-Jan-1970 00:00:10 GMT; Path=/; HttpOnly; SameSite=None; Secure",
+            "glide_user_session=; Max-Age=0; Expires=Thu, 01-Jan-1970 00:00:10 GMT; Path=/; HttpOnly; SameSite=None; Secure",
+            f"glide_user_route=glide.{secrets.token_hex(16)}; Max-Age=2147483647; Path=/; HttpOnly; SameSite=None; Secure",
+            f"glide_session_store={secrets.token_hex(16).upper()}; Max-Age=1800; Path=/; HttpOnly; SameSite=None; Secure",
+            "BIGipServerpool_honeypot=210392842.54078.0000; path=/; Httponly; Secure; SameSite=None",
+        ): self.send_header("Set-Cookie", cookie)
         for k, v in (extra or {}).items(): self.send_header(k, v)
         self.end_headers()
         if self.command != "HEAD": self.wfile.write(body)
@@ -72,7 +89,7 @@ class Handler(BaseHTTPRequestHandler):
         # Synthetic surface. Nothing supplied by the client is executed,
         # reflected into code, loaded as a class, or fetched.
         if path in ("/", "/login.do", "/navpage.do", "/sp", "/ess"):
-            status = self._send(200, LOGIN, extra={"Set-Cookie": "JSESSIONID=honeypot; Path=/; HttpOnly"})
+            status = self._send(200, LOGIN, extra={})
             fixture = "login"
         elif path == "/stats.do":
             status = self._send(200, f"Build name: {BUILD}\nBuild date: 11-01-2026\nInstance: honeypot\n", "text/plain")
